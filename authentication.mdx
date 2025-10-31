@@ -1,0 +1,71 @@
+---
+title: Authentication
+---
+
+## Authentication Overview
+
+Authentication is a critical component of the Roop Reddy platform, ensuring secure access and data protection. This guide provides detailed instructions on implementing authentication mechanisms in your applications.
+
+<Callout kind="alert">
+  Ensure that your API keys are kept secure and not exposed in client-side code.
+</Callout>
+
+## API Key Authentication
+
+To authenticate API requests, you need to include an API key in the headers of your requests.
+
+```http
+GET /api/resource HTTP/1.1
+Host: api.roopreddy.com
+Authorization: Bearer YOUR_API_KEY
+```
+
+<ParamField header="Authorization" param-type="string" required="true">
+  The bearer token for API authentication.
+</ParamField>
+
+## OAuth 2.0
+
+OAuth 2.0 is supported for more secure access control. Follow these steps to implement OAuth 2.0:
+
+<Steps>
+  <Step title="Register Your App" icon="flag">
+    Create an application in the developer portal to obtain client credentials.
+  </Step>
+  <Step title="Obtain Access Token" icon="key">
+    Use your credentials to request an access token.
+  </Step>
+  <Step title="Access API" icon="api">
+    Include the token in your API requests.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="JavaScript" icon="code">
+  ```javascript
+  const token = 'YOUR_ACCESS_TOKEN';
+  fetch('/api/resource', {
+    headers: {
+      'Authorization': `Bearer ${token}`
+    }
+  });
+  ```
+  </Tab>
+  <Tab title="Python" icon="python">
+  ```python
+  import requests
+  headers = {'Authorization': 'Bearer YOUR_ACCESS_TOKEN'}
+  response = requests.get('/api/resource', headers=headers)
+  ```
+  </Tab>
+</Tabs>
+
+## Security Best Practices
+
+- **Rotate API Keys:** Regularly update your API keys to maintain security.
+- **Use HTTPS:** Always make requests over HTTPS to ensure data encryption.
+- **Limit Scope:** Assign the minimum required permissions to your API keys.
+
+<Callout kind="tip">
+  Refer to our [Security Guide](security) for more detailed practices.
+</Callout>

@@ -1,0 +1,86 @@
+---
+title: Webhooks
+---
+
+## Webhooks Overview
+
+Webhooks allow your application to receive real-time notifications about specific events that occur within the Roop Reddy platform. This guide walks you through setting up and managing webhooks for your projects.
+
+<Callout kind="info">
+  Webhooks are a powerful way to stay updated with minimal effort.
+</Callout>
+
+## Setting Up Webhooks
+
+1. **Create a Webhook Endpoint:** Set up a server endpoint to receive webhook data.
+2. **Register the Endpoint:** Add your endpoint URL in the Roop Reddy dashboard.
+3. **Verify Events:** Choose the events you want to receive notifications for.
+
+```json
+{
+  "event": "user.signup",
+  "data": {
+    "user_id": "12345",
+    "email": "user@example.com"
+  }
+}
+```
+
+<ParamField body="event" param-type="string" required="true">
+  The type of event triggering the webhook.
+</ParamField>
+
+<ParamField body="data" param-type="object" required="true">
+  The payload containing event data.
+</ParamField>
+
+## Handling Webhooks
+
+<Tabs>
+  <Tab title="Node.js" icon="code">
+  ```javascript
+  const express = require('express');
+  const app = express();
+  app.use(express.json());
+
+  app.post('/webhook', (req, res) => {
+    const { event, data } = req.body;
+    console.log(`Received ${event} event`);
+    res.status(200).send('OK');
+  });
+
+  app.listen(3000);
+  ```
+  </Tab>
+  <Tab title="Python" icon="python">
+  ```python
+  from flask import Flask, request
+  app = Flask(__name__)
+
+  @app.route('/webhook', methods=['POST'])
+  def webhook():
+    data = request.json
+    print(f"Received {data['event']} event")
+    return 'OK', 200
+
+  if __name__ == '__main__':
+    app.run(port=3000)
+  ```
+  </Tab>
+</Tabs>
+
+## Security Considerations
+
+- **Validate Payloads:** Use signatures to verify webhook payloads.
+- **Respond Quickly:** Acknowledge receipt of webhooks promptly to avoid timeouts.
+- **Retry Logic:** Implement retry logic to handle transient failures.
+
+<Callout kind="danger">
+  Ensure your webhook endpoints are secured and protected against unauthorized access.
+</Callout>
+
+## Further Reading
+
+- [Authentication](authentication)
+- [Configuration](configuration)
+- [Security Practices](security)
